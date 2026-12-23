@@ -1,6 +1,8 @@
 # py-sales-analytics
 
-A zero-dependency **Data Analytics** ETL & dashboard pipeline in Python + SQLite implementing **monthly revenue tracking**, **category/region mix**, **RFM customer segmentation**, and **cohort retention**, exporting a static **Vercel-ready HTML dashboard**.
+**Live Demo:** https://py-sales-analytics.vercel.app
+
+A zero-dependency **Data Analytics** ETL & dashboard pipeline in Python + SQLite implementing **monthly revenue tracking**, **category/region mix**, **RFM customer segmentation**, and **cohort retention**, exporting a static **Warm Financial Editorial BI** dashboard.
 
 > **Dataset note:** Uses a reproducible synthetic dataset (`seed=42`, 900 orders, 180 customers).
 

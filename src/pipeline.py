@@ -163,23 +163,32 @@ def render_dashboard_html(summary: Dict[str, object], out_path: Path) -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PySales Analytics Dashboard</title>
   <style>
-    body {{ font-family: system-ui, -apple-system, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:24px; }}
-    .wrap {{ max-width:1080px; margin:0 auto; }}
-    .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:16px 0; }}
-    .card {{ background:#1e293b; border:1px solid #334155; border-radius:10px; padding:14px; }}
-    .kpi {{ font-size:1.5rem; font-weight:700; color:#38bdf8; margin-top:4px; }}
-    .two {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; margin-top:14px; }}
-    table {{ width:100%; border-collapse:collapse; font-size:0.88rem; }}
-    th, td {{ padding:6px 8px; border-bottom:1px solid #334155; text-align:left; }}
-    .bar-bg {{ background:#0b1220; border-radius:6px; height:12px; overflow:hidden; }}
-    .bar {{ background:#34d399; height:12px; border-radius:6px; }}
+    /* Warm Financial Editorial Theme (inspired by Financial Times / Gruvbox Light) */
+    body {{ font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background:#fff6ec; color:#261f1a; margin:0; padding:28px 20px 44px; }}
+    .wrap {{ max-width:1060px; margin:0 auto; }}
+    header {{ border-top:4px solid #8c2d19; border-bottom:1px solid #d6c7b7; padding:16px 0 14px; margin-bottom:20px; }}
+    h1 {{ font-family: Georgia, 'Times New Roman', serif; margin:0; font-size:2rem; color:#261f1a; letter-spacing:-0.02em; }}
+    h2 {{ font-family: Georgia, 'Times New Roman', serif; font-size:1.1rem; margin:0 0 12px; color:#8c2d19; border-bottom:1px solid #e6d8c8; padding-bottom:6px; }}
+    .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }}
+    .card {{ background:#ffffff; border:1px solid #dfd2c3; border-radius:4px; padding:16px; box-shadow:0 1px 2px rgba(38,31,26,0.04); }}
+    .kpi-card {{ border-top:3px solid #8c2d19; }}
+    .kpi {{ font-family: Georgia, serif; font-size:1.55rem; font-weight:700; color:#261f1a; margin-top:4px; font-variant-numeric: tabular-nums; }}
+    .two {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; margin-top:16px; }}
+    table {{ width:100%; border-collapse:collapse; font-size:0.87rem; font-variant-numeric: tabular-nums; }}
+    th, td {{ padding:7px 8px; border-bottom:1px solid #efe5d8; text-align:left; }}
+    th {{ color:#6b5b4e; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.04em; }}
+    .bar-bg {{ background:#f3e8dc; border-radius:2px; height:12px; overflow:hidden; }}
+    .bar {{ background:#15803d; height:12px; border-radius:2px; }}
+    .note-pill {{ display:inline-block; margin-top:8px; font-size:0.78rem; color:#7c2d12; background:#ffedd5; border:1px solid #fdba74; padding:3px 9px; border-radius:3px; }}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>PySales Analytics</h1>
-    <p style="color:#94a3b8">SQLite Warehouse · Monthly Revenue · Category/Region Breakdown · RFM Segmentation · Cohort Retention</p>
-    <p style="font-size:0.82rem;color:#fbbf24" id="note"></p>
+    <header>
+      <h1>PySales Analytics</h1>
+      <p style="color:#6b5b4e;margin:6px 0 0">SQLite Warehouse · Monthly Revenue · Category/Region Mix · RFM Segments · Cohort Retention</p>
+      <span class="note-pill" id="note"></span>
+    </header>
     <div class="grid" id="kpis"></div>
     <div class="two">
       <section class="card"><h2>Monthly Revenue</h2><div id="monthly"></div></section>
@@ -199,9 +208,9 @@ def render_dashboard_html(summary: Dict[str, object], out_path: Path) -> None:
       ['Unique Customers', fmt(D.kpis.unique_customers)],
       ['Total Revenue', 'INR ' + fmt(D.kpis.total_revenue)],
       ['Avg Order Value', 'INR ' + fmt(D.kpis.avg_order_value)]
-    ].map(([k,v]) => `<div class="card"><div style="color:#94a3b8;font-size:0.85rem">${{k}}</div><div class="kpi">${{v}}</div></div>`).join('');
+    ].map(([k,v]) => `<div class="card kpi-card"><div style="color:#6b5b4e;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em">${{k}}</div><div class="kpi">${{v}}</div></div>`).join('');
     const maxM = Math.max(...D.monthly.map(m => m.revenue));
-    document.getElementById('monthly').innerHTML = '<table>' + D.monthly.map(m => `<tr><td>${{m.month}}</td><td style="width:55%"><div class="bar-bg"><div class="bar" style="width:${{(m.revenue/maxM*100).toFixed(1)}}%;background:#38bdf8"></div></div></td><td style="text-align:right">${{fmt(m.revenue)}}</td></tr>`).join('') + '</table>';
+    document.getElementById('monthly').innerHTML = '<table>' + D.monthly.map(m => `<tr><td>${{m.month}}</td><td style="width:55%"><div class="bar-bg"><div class="bar" style="width:${{(m.revenue/maxM*100).toFixed(1)}}%;background:#8c2d19"></div></div></td><td style="text-align:right">${{fmt(m.revenue)}}</td></tr>`).join('') + '</table>';
     const maxC = Math.max(...D.by_category.map(c => c.revenue));
     document.getElementById('cats').innerHTML = '<table>' + D.by_category.map(c => `<tr><td>${{c.category}}</td><td style="width:55%"><div class="bar-bg"><div class="bar" style="width:${{(c.revenue/maxC*100).toFixed(1)}}%"></div></div></td><td style="text-align:right">${{fmt(c.revenue)}}</td></tr>`).join('') + '</table>';
     const totalRfm = Object.values(D.rfm_segments).reduce((a,b)=>a+b,0);
