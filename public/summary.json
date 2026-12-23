@@ -1,0 +1,154 @@
+{
+  "note": "Reproducible synthetic commerce dataset (seed=42); educational analytics demo.",
+  "kpis": {
+    "total_orders": 900,
+    "unique_customers": 180,
+    "total_revenue": 4155005.4,
+    "avg_order_value": 4616.67
+  },
+  "monthly": [
+    {
+      "month": "2026-01",
+      "orders": 10,
+      "revenue": 22962.52
+    },
+    {
+      "month": "2026-02",
+      "orders": 26,
+      "revenue": 118556.7
+    },
+    {
+      "month": "2026-03",
+      "orders": 52,
+      "revenue": 221728.23
+    },
+    {
+      "month": "2026-04",
+      "orders": 71,
+      "revenue": 301535.13
+    },
+    {
+      "month": "2026-05",
+      "orders": 94,
+      "revenue": 497465.51
+    },
+    {
+      "month": "2026-06",
+      "orders": 128,
+      "revenue": 611237.87
+    },
+    {
+      "month": "2026-07",
+      "orders": 147,
+      "revenue": 718993.69
+    },
+    {
+      "month": "2026-08",
+      "orders": 144,
+      "revenue": 606876.89
+    },
+    {
+      "month": "2026-09",
+      "orders": 140,
+      "revenue": 638030.52
+    },
+    {
+      "month": "2026-10",
+      "orders": 70,
+      "revenue": 342197.08
+    },
+    {
+      "month": "2026-11",
+      "orders": 18,
+      "revenue": 75421.26
+    }
+  ],
+  "by_category": [
+    {
+      "category": "Electronics",
+      "orders": 184,
+      "revenue": 1807393.36
+    },
+    {
+      "category": "Fitness",
+      "orders": 187,
+      "revenue": 974240.13
+    },
+    {
+      "category": "Home",
+      "orders": 175,
+      "revenue": 595154.25
+    },
+    {
+      "category": "Apparel",
+      "orders": 186,
+      "revenue": 574469.29
+    },
+    {
+      "category": "Books",
+      "orders": 168,
+      "revenue": 203748.37
+    }
+  ],
+  "by_region": [
+    {
+      "region": "West",
+      "orders": 234,
+      "revenue": 1098397.01
+    },
+    {
+      "region": "North",
+      "orders": 234,
+      "revenue": 1050178.13
+    },
+    {
+      "region": "South",
+      "orders": 209,
+      "revenue": 1043988.9
+    },
+    {
+      "region": "East",
+      "orders": 223,
+      "revenue": 962441.36
+    }
+  ],
+  "rfm_segments": {
+    "Loyal": 95,
+    "At Risk": 38,
+    "Champions": 32,
+    "Hibernating": 9,
+    "Active": 6
+  },
+  "cohorts": [
+    {
+      "cohort": "2026-01",
+      "customers": 10,
+      "next_active_pct": 10.0
+    },
+    {
+      "cohort": "2026-02",
+      "customers": 25,
+      "next_active_pct": 36.0
+    },
+    {
+      "cohort": "2026-03",
+      "customers": 34,
+      "next_active_pct": 41.2
+    },
+    {
+      "cohort": "2026-04",
+      "customers": 33,
+      "next_active_pct": 33.3
+    },
+    {
+      "cohort": "2026-05",
+      "customers": 33,
+      "next_active_pct": 57.6
+    },
+    {
+      "cohort": "2026-06",
+      "customers": 23,
+      "next_active_pct": 78.3
+    }
+  ]
+}
